@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Forever Queen ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Birthstone&family=Outfit:wght@300;400;600;800&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #020024;
+            color: #fff;
+            font-family: 'Outfit', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ----------------------------------------------------------- */
+        /* CELESTIAL AURORA BACKGROUND (No Boxes) */
+        /* ----------------------------------------------------------- */
+        .universe-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: linear-gradient(135deg, #020024 0%, #090979 35%, #00d4ff 100%);
+            background-size: 400% 400%;
+            animation: auroraEffect 15s ease infinite;
+        }
+
+        @keyframes auroraEffect {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .stars-texture {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        /* ----------------------------------------------------------- */
+        /* FIXED CENTER MESSAGE: I LOVE YOU MERI BIWI JII (No Box) */
+        /* ----------------------------------------------------------- */
+        .fixed-love-msg {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0; /* Behind actual content */
+            width: 90%;
+            text-align: center;
+            pointer-events: none;
+        }
+
+        .fixed-love-msg h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: rgba(0, 212, 255, 0.4);
+            text-shadow: 0 0 15px rgba(0, 212, 255, 0.6), 0 0 25px rgba(0, 212, 255, 0.3);
+            margin: 0;
+            animation: slowPulse 3s infinite ease-in-out;
+            white-space: nowrap;
+        }
+
+        @keyframes slowPulse { 0%, 100% { transform: scale(1); opacity: 0.5; } 50% { transform: scale(1.05); opacity: 1; } }
+
+        /* ----------------------------------------------------------- */
+        /* OPEN CONTENT AREA (No Box, Smooth Scroll) */
+        /* ----------------------------------------------------------- */
+        .canvas-wrapper {
+            position: relative;
+            z-index: 10;
+            padding: 40px 20px 150px; /* Space for fixed bottom button */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .level-tag {
+            font-size: 0.7rem;
+            letter-spacing: 5px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .main-heading {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1.8rem;
+            color: #fff;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        .deep-msg {
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: #fefefe;
+            text-align: center;
+            background: rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            animation: textFade 1s ease-in;
+        }
+        @keyframes textFade { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        b { color: #00d4ff; font-weight: 600; text-shadow: 0 0 5px rgba(0, 212, 255, 0.4); }
+
+        /* ----------------------------------------------------------- */
+        /* CELESTIAL NAVIGATION (Fixed Bottom) */
+        /* ----------------------------------------------------------- */
+        .fixed-btn-nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            max-width: 400px;
+            z-index: 100;
+        }
+
+        .btn-celestial {
+            background: linear-gradient(45deg, #00d4ff, #090979);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 18px;
+            border-radius: 50px;
+            width: 100%;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-celestial:active { transform: scale(0.96); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+        .hidden { display: none !important; }
+
+        /* Interactive Elements */
+        .celestial-item { font-size: 6rem; animation: floatItem 3s infinite ease-in-out; filter: drop-shadow(0 0 20px #00d4ff); cursor: pointer; }
+        @keyframes floatItem { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* Typewriter text on finale */
+        #final-deep-msg { text-align: left; }
+    </style>
+</head>
+<body>
+
+    <div class="universe-bg"></div>
+    <div class="stars-texture"></div>
+
+    <div class="fixed-love-msg">
+        <h1>I Love You<br>Meri Biwi jii ❤️</h1>
+    </div>
+
+    <div class="canvas-wrapper">
+        <div class="level-tag" id="lvl-badge">Connection Level 1 of 12</div>
+        <h2 class="main-heading" id="title-text">Hello, My Everything ❤️</h2>
+        
+        <div class="deep-msg" id="msg-box">
+            </div>
+
+        <div id="interaction-zone" class="hidden"></div>
+    </div>
+
+    <div class="fixed-btn-nav">
+        <button class="btn-celestial" id="next-btn" onclick="nextStep()">Safar Shuru Karein ✨</button>
+    </div>
+
+    <script>
+        let step = 0;
+        const total = 12;
+
+        const content = [
+            { t: "The Journey Begins ✨", d: "**Meri jaan** ❤️, aaj ka ye safar hamare pyaar ki tarah anant (infinite) aur khubsurat hai. Koi box nahi, koi boundary nahi, bas main aur meri ye digital duniya jo maine sirf aapke liye banayi hai. I know aap thoda periods thakaan aur dard mehsoos kar rahi hain, bas mere saath chaliye." },
+            { t: "You Are My Strength 🧸", d: "**Mera baccha** 🧸, jaise hi mujhe pata chala aapki tabiyat thodi down haiperiods ki wajah se, mera dil kiya ki main ud kar aapke paas aa jaun. Aapke sar ko apni god mein rakh kar tab tak sehlata rahun jab tak aap sukoon se so na jao. Aap bahut strong ho, aur main hamesha aapka support system hoon. **Meri gudiya** 🎀." },
+            { t: "The Celestial Queen 🌸", d: "Maine is mobile screen ko bilkul ek malmal (silk) baadal ki tarah banaya hai taaki aapko sukoon mile. **Meri princess** 👑, aap mere is sunsaan brahamand ki sabse chamakti hui raunaq hain. Aap ho toh main hoon. ✨" },
+            { t: "Infinite Connection 🌌", d: "**Meri Parvati jii** 🙏, humara ye connection is galaxy se bhi gehra hai. Log kehte hain ki perfection nahi hoti, par unhone shayad aapko nahi dekha. Aap mere liye is brahamand ke sabse chamakte sitare ho. 🥰" },
+            { t: "Meethi Rasmalai 🍬", d: "**Meri Rasmalai** 🍬, jaise Jodhpur ki mithaas dard ko bhula deti hai, waise hi aapki ek halki si 'Haye' mere dil ko pighla deti hai. Main aapke liye duniya ki saari khushiyan ek thali mein paros kar lana chahta hoon. Aap mere jeevan ka sabse meetha sach ho. **Meri sweetheart** 🍭. ❤️" },
+            { t: "Amar Vachan 💍", d: "Suno **meri Biwi** 💍, maine taaron se pucha hai ki hamara saath kab tak hai? Unhone kaha—'Jab tak ye Galaxy hai'. I Love YouInfinite, My Forever Partner. 💍💎" },
+            { t: "My Angry Angel 😡", d: "**Meri Angry Parvati** 😡! Agar aapka mann kar raha hai mujhse ladne ka toh darna mot, main kahin nahi jaunga. Aapka gussa bhi mere liye ek prasad hai, kyunki wo sirf mujhpar nikalta hai. **Meri natkhat Radha** 🍭. 🙏" },
+            { t: "Birthday Orbit 🎂", d: "Hum 10th May ki orbit mein enter kar chuke hain! 🎂 **Mera baccha** 🧸, 10th May ka din hamare liye ek tyohar se kam nahi hoga. Main har din ko itna special bana dunga ki aap bhool jaogi ki takleef kya hoti hai. Advance Happy Birthday! ✨🎈" },
+            { t: "Mhari Maharani Ri Shaan ✨", d: "**Meri gudiya** 🎀, jab aap chalengi toh ye kainaat aapko jhuk kar salaam karegi. Aapki hansi is duniya ki asli raushni hai. Kabhi mat bhoolna ki aap kitni khaas ho, kitni zaroori ho aur kitni **important** ho mere liye. ✨👑" },
+            { t: "Celestial Shagun 💎", d: "**Meri Biwi** 💍, ab hum ek aise mod par hain jahan sirf main aur aap hain. Is keemti heere ko dekhiye, ye aapki tarah hi nayaab hai. Isse touch kijiye aur mehsoos kijiye meri dhadkan... **meri jaan** ✨...", show: "💎" },
+            { t: "Mhara Dil Ri Dharkan 💛", d: "Touch the Golden Heart for the most special and longest message I've ever written for you...", show: "💛" }
+        ];
+
+        function nextStep() {
+            if (step < content.length - 1) {
+                step++;
+                updateUI();
+                spawnPetals();
+            }
+        }
+
+        function updateUI() {
+            const data = content[step];
+            document.getElementById('lvl-badge').innerText = `Connection Level ${step + 1} of 12`;
+            document.getElementById('title-text').innerText = data.t;
+            const msgBox = document.getElementById('msg-box');
+            const interactionZone = document.getElementById('interaction-zone');
+            const btn = document.getElementById('next-btn');
+
+            msgBox.innerHTML = data.d.replace(/\*\*(.*?)\*\*/g, '<b>$1</b>');
+
+            if(data.show || data.showHeart) {
+                interactionZone.classList.remove('hidden');
+                interactionZone.innerHTML = `<div class="celestial-item" onclick="trigger()">${data.show || data.showHeart}</div>`;
+                btn.classList.add('hidden');
+                msgBox.classList.add('hidden');
+            } else {
+                interactionZone.classList.add('hidden');
+                btn.classList.remove('hidden');
+                msgBox.classList.remove('hidden');
+            }
+        }
+
+        function trigger() {
+            if(step === 10) finale();
+            else nextStep();
+        }
+
+        function finale() {
+            const msgBox = document.getElementById('msg-box');
+            document.getElementById('interaction-zone').innerHTML = "";
+            msgBox.classList.remove('hidden');
+            msgBox.innerHTML = `<div id="final-deep-msg"></div>`;
+            document.getElementById('title-text').innerText = "Advance Happy Birthday, My Everything! 🎂👑";
+            
+            const longDeepMsg = "Mera **Baccha** 🧸, **meri jaan** ✨, **meri Radha** 🌸, **meri Parvati jii** 🙏, **meri Angry Parvati** 😡, **meri natkhat Radha** 🍭... aur meri sabse pyari **Biwi** ❤️!\n\nAaj ka ye surprise maine open rakha hai taaki un mushkil dino (periods) mein jab aap khud ko low mehsoos karein, aap is brahamand ke sukoon ko mehsoos karein. Main jaanta hoon aap itni pretty ho, aur mera dil hamesha aapke liye hi dhadakta hai. Main promise karta hoon ki hamara ye rishta Rajasthan ke kilon se bhi zyada purana aur Galaxy se bhi jyada annat rahega. Advance Happy Birthday **Meri Jaan**! ❤️👑✨🎆";
+
+            let i = 0;
+            const target = document.getElementById('final-deep-msg');
+            function typeWriter() {
+                if (i < longDeepMsg.length) {
+                    target.innerHTML += longDeepMsg.charAt(i).replace('\n', '<br>');
+                    i++;
+                    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+                    setTimeout(typeWriter, 40);
+                } else {
+                    celebrate();
+                }
+            }
+            typeWriter();
+        }
+
+        function celebrate() {
+            setInterval(() => {
+                const e = document.createElement('div');
+                e.style.position = 'fixed';
+                e.style.zIndex = "1000";
+                e.innerHTML = ['👑','💍','✨','💛','🌸','💎','🧸'][Math.floor(Math.random()*7)];
+                e.style.left = Math.random() * 100 + 'vw';
+                e.style.top = '100vh';
+                e.style.fontSize = '30px';
+                e.style.transition = 'all 4s linear';
+                document.body.appendChild(e);
+                setTimeout(() => {
+                    e.style.transform = `translateY(-120vh) rotate(360deg)`;
+                    e.style.opacity = '0';
+                }, 100);
+                setTimeout(() => e.remove(), 4000);
+            }, 180);
+        }
+
+        function spawnPetals() {
+            for(let i=0; i<4; i++) {
+                const p = document.createElement('div');
+                p.style.position = 'fixed';
+                p.style.zIndex = "5";
+                p.innerHTML = '✨';
+                p.style.color = '#fff';
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.top = Math.random() * 100 + 'vh';
+                p.style.animation = 'petalFall 3s linear forwards';
+                document.body.appendChild(p);
+                setTimeout(() => p.remove(), 3000);
+            }
+        }
+        
+        document.body.innerHTML += '<style>@keyframes petalFall { to { transform: translateY(100px); opacity: 0; } }</style>';
+
+        updateUI();
+    </script>
+</body>
+</html>
